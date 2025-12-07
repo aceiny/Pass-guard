@@ -19,13 +19,13 @@ NOTE : Dont extend above 255
     without adjusting the mem_count_t type above 
 */
 
-static mem_count_t const MAX_SERVICE_NAME_SIZE=128;
+#define MAX_SERVICE_NAME_SIZE 128
 
-static mem_count_t const MAX_PASSWORD_SIZE=128;
+#define MAX_PASSWORD_SIZE 128
 
-static mem_count_t const MAX_EMAIL_SIZE=128;
+#define MAX_EMAIL_SIZE 128
 
-static mem_count_t const MAX_USERNAME_SIZE=128;
+#define MAX_IDENTIFIER_SIZE 128
 
 #if 0
 We have both email and password user can input them both 
@@ -33,24 +33,22 @@ or one of them depending on the service
 #endif
 
 // Max passwords instances to load into memory at once
-// NOTE : if u updated this
-// to more then 255 adjust also total_entries in password.c 
-static mem_count_t const MAX_MEMORY_ENTRIES=150;
+// #define MAX_MEMORY_ENTRIES 150
 
 //----------------------------------------------
 // STRUCTS 
 typedef struct {
     char service[MAX_SERVICE_NAME_SIZE];
-    char username[MAX_USERNAME_SIZE];
-    char email[MAX_EMAIL_SIZE];
+    char identifier[MAX_IDENTIFIER_SIZE];
     char password[MAX_PASSWORD_SIZE];
 } PasswordEntry;
 
 //----------------------------------------------
 // Functions prototype
-int is_vault_full(VaultOptions *opts);
-int is_vault_empty(VaultOptions *opts);
-void add_entry(PasswordEntry password);
+int is_vault_empty();
+void add_entry(PasswordEntry password , char *master_password , unsigned char *master_salt);
 void list_entries(void);
+void list_entries_decrypted(const char *master_password, unsigned char *master_salt);
+void view_entry(int entry_number, const char *master_password, unsigned char *master_salt);
 
 #endif
